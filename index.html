@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>For My Girl · Not My Girl</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 30% 10%, #0a0e17, #020408);
+            color: #f0e6d2;
+            font-family: -apple-system, BlinkMacSystemFont, 'Georgia', 'Segoe UI', 'Roboto', serif;
+            min-height: 100vh;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Realistic Moon */
+       /* Moon fixed at top-right corner */
+/* Moon — big, top-right, 90% visible, silver/ethereal */
+.moon {
+    position: fixed;
+    top: -10px;
+    right: -10px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle at 35% 35%, #f0f2f5, #d4dce6, #b8c2cc);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(210, 220, 240, 0.6), 0 0 80px rgba(190, 210, 240, 0.3);
+    z-index: 0;
+    pointer-events: none;
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+/* Soft halo behind */
+.moon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(210, 225, 250, 0.3), rgba(180, 200, 240, 0) 80%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Gentle craters — subtle, not like cheese */
+.moon::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 30%;
+    width: 18px;
+    height: 18px;
+    background: rgba(150, 160, 175, 0.25);
+    border-radius: 50%;
+    box-shadow: 
+        35px 25px 0 5px rgba(140, 150, 170, 0.2),
+        -25px 40px 0 8px rgba(130, 145, 165, 0.18),
+        45px -15px 0 4px rgba(145, 155, 175, 0.15),
+        -10px -30px 0 6px rgba(135, 148, 168, 0.2);
+    filter: blur(1px);
+}
+
+@keyframes moonGlow {
+    0% {
+        box-shadow: 0 0 25px rgba(200, 215, 240, 0.4), 0 0 50px rgba(180, 200, 230, 0.2);
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 0 55px rgba(220, 235, 255, 0.8), 0 0 100px rgba(200, 220, 250, 0.5);
+        transform: scale(1.02);
+    }
+}
+
+        /* Falling stars */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: linear-gradient(135deg, #fff, rgba(255,255,200,0.6));
+            border-radius: 50%;
+            width: 2px;
+            height: 2px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        /* Overlay / Gatekeeper */
+        .gatekeeper {
+            position: fixed;
+            inset: 0;
+            background: #000000ee;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: all 0.5s ease;
+        }
+
+        .gate-card {
+            background: rgba(20, 18, 28, 0.95);
+            border-radius: 32px;
+            padding: 32px 24px;
+            max-width: 340px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(230, 168, 124, 0.4);
+            box-shadow: 0 0 40px rgba(230, 168, 124, 0.2);
+        }
+
+        .gate-card p {
+            font-size: 1.3rem;
+            margin-bottom: 28px;
+            line-height: 1.5;
+            color: #f2e0c0;
+        }
+
+        .gate-btn {
+            background: #b76e79;
+            border: none;
+            color: #0a0a0a;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 140px;
+        }
+
+        .gate-btn:active {
+            transform: scale(0.96);
+        }
+
+        .gate-btn.no {
+            background: transparent;
+            border: 1px solid #b76e79;
+            color: #b76e79;
+        }
+
+        /* Main Card */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(12, 10, 18, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(230, 200, 150, 0.2);
+            padding: 24px 20px 36px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-weight: 400;
+            font-size: 1.9rem;
+            letter-spacing: 3px;
+            text-align: center;
+            color: #f2e0c0;
+            margin-bottom: 4px;
+        }
+
+        h1 span {
+            font-size: 0.85rem;
+            color: #cfa87a;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: #aa9b80;
+            display: inline-block;
+            width: 100%;
+            margin: 8px 0 20px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(200, 170, 120, 0.3);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(30, 28, 38, 0.9);
+            border: 1px solid #7a5a48;
+            color: #f2e0c0;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            touch-action: manipulation;
+        }
+
+        .tab-btn.active {
+            background: #b76e79;
+            border-color: #e6a87c;
+            color: #0a0a0a;
+            box-shadow: 0 0 12px rgba(183, 110, 121, 0.5);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Music Players */
+        .music-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .music-player {
+            background: rgba(20, 18, 28, 0.85);
+            border-radius: 24px;
+            padding: 14px 16px;
+            border: 1px solid rgba(200, 170, 130, 0.3);
+            transition: box-shadow 0.1s ease, border-color 0.1s ease;
+        }
+
+        .music-player.playing {
+            border-color: #e6a87c;
+            box-shadow: 0 0 15px rgba(230, 168, 124, 0.5), 0 0 30px rgba(230, 168, 124, 0.2);
+        }
+
+        .player-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #dbbd92;
+        }
+
+        .player-title span:first-child {
+            font-size: 1.2rem;
+        }
+
+        .song-label {
+            font-size: 0.7rem;
+            color: #bfaa88;
+            font-family: monospace;
+            background: rgba(0,0,0,0.4);
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .now-playing {
+            font-size: 0.65rem;
+            color: #c98a6b;
+            margin-left: auto;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .play-pause-btn {
+            background: #b76e79;
+            border: none;
+            color: #0a0a0a;
+            font-size: 1rem;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.15s;
+            touch-action: manipulation;
+            min-width: 85px;
+        }
+
+        .play-pause-btn:active {
+            transform: scale(0.95);
+            background: #d48d98;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .time-current, .time-total {
+            font-size: 0.7rem;
+            color: #aa9b80;
+            font-family: monospace;
+            min-width: 38px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #3e2e26;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #c98a6b, #e6a87c);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        /* Poem Box */
+        .poem-vessel {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 24px 18px;
+            border-radius: 28px;
+            border-left: 4px solid #c47a62;
+            font-size: 1rem;
+            line-height: 1.75;
+            white-space: pre-line;
+            text-align: left;
+            font-family: -apple-system, 'Georgia', serif;
+        }
+
+        /* Love area */
+        .love-area {
+            text-align: center;
+        }
+
+        .love-slider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .love-slider span {
+            font-size: 0.85rem;
+            color: #dbbd92;
+        }
+
+        input[type="range"] {
+            width: 220px;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #3e2e26;
+            border-radius: 10px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #e6a87c;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 8px #ffaa77;
+            border: none;
+        }
+
+        #loveValue {
+            font-weight: bold;
+            color: #ffbc8c;
+            font-size: 1.1rem;
+            min-width: 50px;
+        }
+
+        #loveBtn {
+            background: linear-gradient(135deg, #3b1e1e, #2a1212);
+            border: 1px solid #b46a5a;
+            color: #ffddbb;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 90%;
+            max-width: 280px;
+            font-family: monospace;
+            letter-spacing: 1.5px;
+            touch-action: manipulation;
+            transition: 0.15s;
+        }
+
+        #loveBtn:active {
+            background: #b76e79;
+            transform: scale(0.97);
+            color: #0a0a0a;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.6rem;
+            color: #6f5d48;
+            border-top: 1px solid #2f261f;
+            padding-top: 18px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .main-card { padding: 18px 16px 28px; }
+            h1 { font-size: 1.6rem; }
+            .poem-vessel { font-size: 0.9rem; padding: 18px 14px; }
+            .play-pause-btn { padding: 6px 14px; font-size: 0.9rem; min-width: 70px; }
+            .moon { width: 80px; height: 80px; top: 20%; }
+            .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="moon"></div>
+<div class="stars-bg" id="starfield"></div>
+
+<!-- Gatekeeper Layer -->
+<div id="gatekeeper" class="gatekeeper">
+    <div class="gate-card" id="gateCard">
+        <p id="gateQuestion">Are you sure you are the princess who this website is dedicated for?</p>
+        <div id="gateButtons">
+            <button class="gate-btn" id="gateYes">YES</button>
+            <button class="gate-btn no" id="gateNo">NO</button>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-card" id="mainContent" style="display: none;">
+    <h1>WELCOME P. DINA<br><span>♡ this website is for you ♡</span></h1>
+    <div class="sub">enkuan le90 mnamnegna ldetesh beselam aderesesh</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn" data-tab="poem">📜 POEMians</button>
+        <button class="tab-btn" data-tab="music">🎵 MUSICS</button>
+        <button class="tab-btn" data-tab="love">💌   LUV 4 Dev</button>
+    </div>
+
+    <!-- Tab: Poem -->
+    <div id="tab-poem" class="tab-content">
+        <div class="poem-vessel">
+    <u>POEM FOR MY GYAl</u>
+
+She is my girl, but not my girl, you feel?
+Two months we talk, she know the real.
+
+I beg her kiss, I beg small small,
+She just dey laugh, I get nothing at all.
+But Bereket get am. That guy? I swear.
+I see his name and my chest catch fire there.
+
+I see her in my dream again last night,
+Her face soft, her voice kind and light.
+In real life she be alkasha — cry for small thing,
+But she never judge the pain I bring.
+
+She know the deep things I never tell,
+The dark inside, the broken spell.
+My guys don't know, but she dey hold,
+A secret me, a story told.
+
+No kiss, no name like "bf," no ring,
+But she dey care like realest thing.
+So even jealous, even wet eye,
+I still thank God for that girl. No lie.
+        </div>
+    </div>
+
+    <!-- Tab: Music -->
+    <div id="tab-music" class="tab-content">
+        <div class="music-section">
+            <div class="music-player" id="minePlayer">
+                <div class="player-title">
+                    <span>🎧</span>
+                    <span>Song(for you)</span>
+                    <span class="song-label">· chemtrails ·</span>
+                    <span class="now-playing" id="mineStatus">⏸ paused</span>
+                </div>
+                <div class="player-controls">
+                    <button class="play-pause-btn" id="playMineBtn">▶ PLAY</button>
+                </div>
+                <div class="progress-container">
+                    <span class="time-current" id="mineCurrent">0:00</span>
+                    <div class="progress-bar" id="mineProgressBar">
+                        <div class="progress-fill" id="mineProgressFill"></div>
+                    </div>
+                    <span class="time-total" id="mineTotal">0:00</span>
+                </div>
+            </div>
+
+            <div class="music-player" id="hersPlayer">
+                <div class="player-title">
+                    <span>🎤</span>
+                    <span>Song(from you)</span>
+                    <span class="song-label">· blankspace ·</span>
+                    <span class="now-playing" id="hersStatus">⏸ paused</span>
+                </div>
+                <div class="player-controls">
+                    <button class="play-pause-btn" id="playHersBtn">▶ PLAY</button>
+                </div>
+                <div class="progress-container">
+                    <span class="time-current" id="hersCurrent">0:00</span>
+                    <div class="progress-bar" id="hersProgressBar">
+                        <div class="progress-fill" id="hersProgressFill"></div>
+                    </div>
+                    <span class="time-total" id="hersTotal">0:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Send Love -->
+    <div id="tab-love" class="tab-content">
+        <div class="love-area">
+            <div class="love-slider">
+                <span>❤️ Your love for me in %?</span>
+                <input type="range" id="loveMeter" min="0" max="100" value="86">
+                <span id="loveValue">86%</span>
+            </div>
+            <button id="loveBtn">TAP ME(after choosing the amount)</button>
+            <p style="font-size: 0.65rem; margin-top: 12px; opacity: 0.5;">💌 send love through telegram 💌</p>
+        </div>
+    </div>
+
+    <footer>  blankspace · pffft · dnkem Tylor</footer>
+</div>
+
+<script>
+    // ========== STARS ==========
+    function makeFallingStars() {
+        const starContainer = document.getElementById('starfield');
+        if (!starContainer) return;
+        starContainer.innerHTML = '';
+        const starCount = 120;
+        for (let i = 0; i < starCount; i++) {
+            let s = document.createElement('div');
+            s.classList.add('star');
+            let size = Math.random() * 3 + 1;
+            s.style.width = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 8 + 's';
+            s.style.animationDuration = Math.random() * 4 + 3 + 's';
+            starContainer.appendChild(s);
+        }
+    }
+    makeFallingStars();
+    setInterval(() => { makeFallingStars(); }, 30000);
+
+    // ========== GATEKEEPER LOGIC ==========
+    let gateStep = 1;
+    const gatekeeper = document.getElementById('gatekeeper');
+    const gateQuestion = document.getElementById('gateQuestion');
+    const gateButtons = document.getElementById('gateButtons');
+
+    function closeGateAndEnter() {
+        gatekeeper.style.opacity = '0';
+        setTimeout(() => {
+            gatekeeper.style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('mainContent').style.animation = 'fadeInUp 0.5s ease';
+        }, 500);
+    }
+
+    function exitGate() {
+        gateQuestion.innerText = '✨ Then this page is not for you. Goodbye. ✨';
+        gateButtons.innerHTML = '<button class="gate-btn" id="gateClose">CLOSE</button>';
+        document.getElementById('gateClose').addEventListener('click', () => {
+            window.close();
+            // Fallback
+            document.body.innerHTML = '<div style="text-align:center;padding:50px;color:white;">✨ Goodbye ✨</div>';
+        });
+    }
+
+    function handleYes() {
+        if (gateStep === 1) {
+            gateStep = 2;
+            gateQuestion.innerText = 'If yes, then why was this page dedicated to you?';
+            gateButtons.innerHTML = `
+                <button class="gate-btn" id="gateBirthday">Because it was my birthday</button>
+                <button class="gate-btn no" id="gateDontKnow">I do not know</button>
+            `;
+            document.getElementById('gateBirthday').addEventListener('click', () => {
+                closeGateAndEnter();
+            });
+            document.getElementById('gateDontKnow').addEventListener('click', exitGate);
+        }
+    }
+
+    function handleNo() {
+        exitGate();
+    }
+
+    document.getElementById('gateYes').addEventListener('click', handleYes);
+    document.getElementById('gateNo').addEventListener('click', handleNo);
+
+    // ========== TABS ==========
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(`tab-${target}`).classList.add('active');
+        });
+    });
+    // Default: open POEM tab
+    document.querySelector('.tab-btn').classList.add('active');
+    document.getElementById('tab-poem').classList.add('active');
+
+    // ========== AUDIO with LOOP between songs ==========
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function startRhythmGlow(audio, playerElement) {
+        if (!audio || !playerElement) return;
+        function updateGlow() {
+            if (!audio || audio.paused || !audio.src) {
+                playerElement.classList.remove('playing');
+                playerElement.style.boxShadow = '';
+                playerElement.style.borderColor = '';
+                return;
+            }
+            const now = Date.now();
+            const sineWave = (Math.sin(now * 0.008) + 1) / 2;
+            const randomFactor = 0.7 + (Math.sin(now * 0.03) * 0.3);
+            const intensity = 0.4 + (sineWave * 0.4) * randomFactor;
+            const glowValue = Math.floor(15 + intensity * 20);
+            const shadowValue = Math.floor(30 + intensity * 40);
+            playerElement.style.boxShadow = `0 0 ${glowValue}px rgba(230, 168, 124, ${0.3 + intensity * 0.3}), 0 0 ${shadowValue}px rgba(230, 168, 124, ${0.1 + intensity * 0.2})`;
+            playerElement.style.borderColor = `rgba(230, 168, 124, ${0.5 + intensity * 0.4})`;
+            playerElement.classList.add('playing');
+            requestAnimationFrame(updateGlow);
+        }
+        updateGlow();
+    }
+
+    // Global audio references for looping
+    let mineAudio = null;
+    let hersAudio = null;
+    let currentPlaying = null; // 'mine' or 'hers'
+
+    function switchToNextSong() {
+        if (currentPlaying === 'mine') {
+            if (hersAudio && hersAudio.paused === false) return;
+            if (hersAudio) {
+                hersAudio.currentTime = 0;
+                hersAudio.play().catch(e => console.log);
+            } else {
+                // Create if not exists
+                initHersAndPlay();
+            }
+        } else if (currentPlaying === 'hers') {
+            if (mineAudio && mineAudio.paused === false) return;
+            if (mineAudio) {
+                mineAudio.currentTime = 0;
+                mineAudio.play().catch(e => console.log);
+            } else {
+                initMineAndPlay();
+            }
+        }
+    }
+
+    function initMineAndPlay() {
+        if (mineAudio) return;
+        mineAudio = new Audio('Music/mine.mp3');
+        mineAudio.addEventListener('loadedmetadata', () => {
+            document.getElementById('mineTotal').innerText = formatTime(mineAudio.duration);
+        });
+        mineAudio.addEventListener('timeupdate', () => {
+            if (mineAudio) {
+                const percent = (mineAudio.currentTime / mineAudio.duration) * 100;
+                const fill = document.getElementById('mineProgressFill');
+                if (fill) fill.style.width = percent + '%';
+                document.getElementById('mineCurrent').innerText = formatTime(mineAudio.currentTime);
+            }
+        });
+        mineAudio.addEventListener('ended', () => {
+            document.getElementById('playMineBtn').innerHTML = '▶ PLAY';
+            document.getElementById('mineStatus').innerHTML = '⏸ paused';
+            const player = document.getElementById('minePlayer');
+            if (player) {
+                player.classList.remove('playing');
+                player.style.boxShadow = '';
+            }
+            currentPlaying = 'mine';
+            switchToNextSong();
+        });
+        mineAudio.play().catch(e => console.log);
+        document.getElementById('playMineBtn').innerHTML = '⏸ PAUSE';
+        document.getElementById('mineStatus').innerHTML = '🎵 playing';
+        startRhythmGlow(mineAudio, document.getElementById('minePlayer'));
+        currentPlaying = 'mine';
+    }
+
+    function initHersAndPlay() {
+        if (hersAudio) return;
+        hersAudio = new Audio('Music/hers.mp3');
+        hersAudio.addEventListener('loadedmetadata', () => {
+            document.getElementById('hersTotal').innerText = formatTime(hersAudio.duration);
+        });
+        hersAudio.addEventListener('timeupdate', () => {
+            if (hersAudio) {
+                const percent = (hersAudio.currentTime / hersAudio.duration) * 100;
+                const fill = document.getElementById('hersProgressFill');
+                if (fill) fill.style.width = percent + '%';
+                document.getElementById('hersCurrent').innerText = formatTime(hersAudio.currentTime);
+            }
+        });
+        hersAudio.addEventListener('ended', () => {
+            document.getElementById('playHersBtn').innerHTML = '▶ PLAY';
+            document.getElementById('hersStatus').innerHTML = '⏸ paused';
+            const player = document.getElementById('hersPlayer');
+            if (player) {
+                player.classList.remove('playing');
+                player.style.boxShadow = '';
+            }
+            currentPlaying = 'hers';
+            switchToNextSong();
+        });
+        hersAudio.play().catch(e => console.log);
+        document.getElementById('playHersBtn').innerHTML = '⏸ PAUSE';
+        document.getElementById('hersStatus').innerHTML = '🎵 playing';
+        startRhythmGlow(hersAudio, document.getElementById('hersPlayer'));
+        currentPlaying = 'hers';
+    }
+
+    // Mine button handler
+    document.getElementById('playMineBtn').addEventListener('click', () => {
+        if (!mineAudio) {
+            initMineAndPlay();
+            return;
+        }
+        if (mineAudio.paused) {
+            if (hersAudio && !hersAudio.paused) {
+                hersAudio.pause();
+                document.getElementById('playHersBtn').innerHTML = '▶ PLAY';
+                document.getElementById('hersStatus').innerHTML = '⏸ paused';
+                const p = document.getElementById('hersPlayer');
+                if (p) {
+                    p.classList.remove('playing');
+                    p.style.boxShadow = '';
+                }
+            }
+            mineAudio.play();
+            document.getElementById('playMineBtn').innerHTML = '⏸ PAUSE';
+            document.getElementById('mineStatus').innerHTML = '🎵 playing';
+            startRhythmGlow(mineAudio, document.getElementById('minePlayer'));
+            currentPlaying = 'mine';
+        } else {
+            mineAudio.pause();
+            document.getElementById('playMineBtn').innerHTML = '▶ PLAY';
+            document.getElementById('mineStatus').innerHTML = '⏸ paused';
+            const p = document.getElementById('minePlayer');
+            if (p) {
+                p.classList.remove('playing');
+                p.style.boxShadow = '';
+            }
+        }
+    });
+
+    // Hers button handler
+    document.getElementById('playHersBtn').addEventListener('click', () => {
+        if (!hersAudio) {
+            initHersAndPlay();
+            return;
+        }
+        if (hersAudio.paused) {
+            if (mineAudio && !mineAudio.paused) {
+                mineAudio.pause();
+                document.getElementById('playMineBtn').innerHTML = '▶ PLAY';
+                document.getElementById('mineStatus').innerHTML = '⏸ paused';
+                const p = document.getElementById('minePlayer');
+                if (p) {
+                    p.classList.remove('playing');
+                    p.style.boxShadow = '';
+                }
+            }
+            hersAudio.play();
+            document.getElementById('playHersBtn').innerHTML = '⏸ PAUSE';
+            document.getElementById('hersStatus').innerHTML = '🎵 playing';
+            startRhythmGlow(hersAudio, document.getElementById('hersPlayer'));
+            currentPlaying = 'hers';
+        } else {
+            hersAudio.pause();
+            document.getElementById('playHersBtn').innerHTML = '▶ PLAY';
+            document.getElementById('hersStatus').innerHTML = '⏸ paused';
+            const p = document.getElementById('hersPlayer');
+            if (p) {
+                p.classList.remove('playing');
+                p.style.boxShadow = '';
+            }
+        }
+    });
+
+    // Progress bar seek
+    document.getElementById('mineProgressBar').addEventListener('click', (e) => {
+        if (mineAudio && mineAudio.duration) {
+            const rect = e.target.closest('.progress-bar').getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            mineAudio.currentTime = percent * mineAudio.duration;
+        }
+    });
+    document.getElementById('hersProgressBar').addEventListener('click', (e) => {
+        if (hersAudio && hersAudio.duration) {
+            const rect = e.target.closest('.progress-bar').getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            hersAudio.currentTime = percent * hersAudio.duration;
+        }
+    });
+
+    // Love meter
+    const slider = document.getElementById('loveMeter');
+    const loveSpan = document.getElementById('loveValue');
+    slider.addEventListener('input', function() {
+        loveSpan.innerText = this.value + '%';
+    });
+
+    // Telegram
+   function sendTelegramLove() {
+    let percent = document.getElementById('loveMeter').value;
+    let msgText = `💘 Hey. The love meter says ${percent}%. But you do know that I love you 4(arat). And benatk, I wish I had allowed you to kiss me that day, I regret it, mtsm.😔🥀`;
+    let encodedMsg = encodeURIComponent(msgText);
+    // Direct deep link — opens Telegram app directly, no new tab
+    let tgLink = `tg://resolve?domain=RBLBL_HM&text=${encodedMsg}`;
+    window.location.href = tgLink;
+    
+    let btn = document.getElementById('loveBtn');
+    let oldText = btn.innerText;
+    btn.innerText = '✓ opening telegram...';
+    setTimeout(() => {
+        btn.innerText = oldText;
+    }, 2000);
+}
+    document.getElementById('loveBtn').addEventListener('click', sendTelegramLove);
+
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+    console.log("Ready — princess gatekeeper + tabs + song loop");
+</script>
+</body>
+</html>
